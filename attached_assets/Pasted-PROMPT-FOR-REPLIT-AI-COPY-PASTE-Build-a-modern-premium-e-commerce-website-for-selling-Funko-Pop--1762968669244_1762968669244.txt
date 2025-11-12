@@ -1,0 +1,97 @@
+PROMPT FOR REPLIT AI (COPY/PASTE)
+
+Build a modern, premium e-commerce website for selling Funko Pop collectibles using HTML + CSS + vanilla JS (no frameworks).
+Design goal: Dark Modern Collector theme (premium, cinematic, playful but not childish).
+
+1) Brand & Visual System
+
+Background: #0f0f0f (near black)
+
+Card/bg panels: #1a1a1a
+
+Text: #f5f5f5
+
+Primary accent: #FFD700 (gold)
+
+Secondary accent: #E63946 (deep red)
+
+Fonts: Headings = Poppins (600), Body = Inter (400/500) via Google Fonts
+
+Buttons: rounded (10px), bold, hover glow in gold, subtle scale 1.03
+
+Product card hover: raise by shadow + slight scale
+
+Keep design fast and lightweight, mobile-first
+
+2) Pages & Navigation
+
+Create a responsive nav with:
+
+Home
+
+Shop (all products + filters)
+
+Collections (category hub)
+
+How It Works (pre-order/20-day delivery & payments)
+
+FAQ
+
+Contact
+
+Sticky header, hamburger menu on mobile.
+
+3) Homepage (hero + highlight blocks)
+
+Hero banner with headline:
+“Authentic Funko Pops — Pre-Order • Collect • Enjoy”
+Subtext: “Original boxes, secured pre-orders, delivery ≈ 20 days in Lebanon.”
+Buttons: Browse Best Sellers (scroll to section) and How It Works
+
+Sections (each as a slider/carousel on mobile, 4-grid on desktop):
+
+Best Sellers
+
+Rarest / Hard to Find
+
+Almost Out of Stock
+
+Product cards show: image, title, collection, price, badge (BEST SELLER / RARE / LOW STOCK), “Add to List” button (see cart logic below)
+
+4) Collections (Big Categories → Sub-categories)
+
+Create a Collections hub page with big category tiles. Clicking a tile opens a filtered grid. Big categories:
+
+Anime → Naruto, Demon Slayer, Attack on Titan, One Piece, Dragon Ball Z, My Hero Academia
+
+Fantasy → Lord of the Rings, The Hobbit, Game of Thrones, The Witcher
+
+Superhero → MCU (Marvel), DC, Others
+
+Games → Assassin’s Creed, The Last of Us, Resident Evil, Fortnite, Pokémon, God of War, Mortal Kombat, Halo, Elden Ring
+
+Disney → Mickey, Princesses, Villains, Lilo & Stitch, DuckTales
+
+Pixar → Toy Story, Monsters Inc, Finding Nemo, Up, WALL-E, The Incredibles, Inside Out, Coco, Ratatouille
+
+Horror → Michael Myers, Freddy Krueger, Jason, Pennywise, Chucky, Glow-in-the-Dark Specials
+
+Movies & Series → Star Wars, Jurassic Park/World, Predator, Matrix, Back to the Future, Ghostbusters, Dune, Avatar, Walking Dead, The Godfather, Pulp Fiction, Edward Scissorhands, Shrek, Kung Fu Panda, Ice Age, Minions, How to Train Your Dragon, Scooby-Doo, Tom & Jerry, TMNT, Transformers, Garfield, Spongebob, Teen Titans Go, Friends, The Office, Seinfeld, Brooklyn Nine-Nine, HIMYM, Big Bang Theory, Adventure Time, Gravity Falls, Phineas & Ferb, Simpsons, Family Guy, South Park, Doctor Who, Power Rangers, Rick & Morty, Bojack Horseman
+
+5) Shop page (filters + search)
+
+Grid with filters across top:
+
+Category (Anime, Fantasy, Superhero, Games, Disney, Pixar, Horror, Movies & Series)
+
+Sub-category (dynamically changes)
+
+Sort (Newest, Price Low→High, High→Low, Rarity)
+
+Search bar (by name/number)
+
+Badges on cards: BEST SELLER, RARE, LOW STOCK, NEW
+
+Pagination or “Load more”
+
+6) Product data (JSON stub + JS)

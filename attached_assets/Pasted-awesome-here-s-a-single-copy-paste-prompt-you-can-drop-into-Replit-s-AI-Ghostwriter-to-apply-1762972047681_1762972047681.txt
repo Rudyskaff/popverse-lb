@@ -1,0 +1,193 @@
+awesome — here’s a **single copy-paste prompt** you can drop into Replit’s AI (Ghostwriter) to apply exactly the changes you want to your current project.
+
+---
+
+# PROMPT FOR REPLIT AI — Update site to **PopVerse Lb** (Bundles + Payments flow)
+
+You are editing an existing HTML/CSS/JS e-commerce front-end (no framework).
+Apply all changes below directly to the current codebase.
+
+---
+
+## 0) Brand / Header
+
+1. **Rename brand** everywhere to: **PopVerse Lb** (same casing).
+2. **Header nav:** replace the **Collections** item with **Bundles**.
+
+   * Change nav label “Collections” → “Bundles”.
+   * Update its link to `bundles.html` (create this file if it doesn’t exist by cloning current `collections.html` and renaming the heading to “Bundles”).
+   * Keep the rest of the nav the same (Home, Shop, How It Works, FAQ, Contact, etc.).
+
+---
+
+## 1) Keep theme colors, but make the brand name bolder
+
+Do **not** change the main palette variables. Keep the deep-navy / cyan / violet theme.
+Only make the site name **PopVerse Lb** more striking.
+
+In the main stylesheet (e.g., `css/styles.css`) add/replace the logo styles:
+
+```css
+/* Brand logo: bolder + gradient text */
+.logo{
+  font-family:Poppins,Inter,system-ui,sans-serif;
+  font-weight:800;              /* bolder */
+  letter-spacing:.6px;
+  font-size:1.2rem;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;            /* gradient text */
+  text-shadow:0 0 10px rgba(34,211,238,.15);
+}
+
+/* If the logo has a nested span, keep the same look */
+.logo span{
+  background:inherit;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+```
+
+> This keeps the site colors, but makes the name visually stronger.
+
+---
+
+## 2) “How It Works” page — new 2-option payment step
+
+Open `how-it-works.html` (or the section on your FAQ page if that’s where the steps live) and **replace the steps content** with the following HTML. Keep existing classes; just replace the inner content.
+
+```html
+<section class="section container">
+  <h1>How It Works</h1>
+  <ol style="line-height:1.8">
+    <li>
+      <strong>Step 1 — Add items to your <em>Pre-Order List</em></strong><br>
+      Browse the shop and add your favorite Funko Pops to your Pre-Order List.
+    </li>
+    <li>
+      <strong>Step 2 — Choose your payment method</strong><br>
+      You have <em>two</em> options:
+      <ul style="margin:.4rem 0 0 1rem">
+        <li><strong>Option A: Pay in full</strong> via Wish Money / bank transfer.</li>
+        <li><strong>Option B: Down payment now</strong> (online), then pay the <strong>remaining balance on collection</strong>.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Step 3 — We import your items</strong><br>
+      We secure and import your order. Estimated delivery time is <strong>≈ 20 days</strong>.
+    </li>
+    <li>
+      <strong>Step 4 — Pickup & finish payment (if Option B)</strong><br>
+      Collect your items and settle the remaining balance if you chose the down-payment option.
+    </li>
+  </ol>
+
+  <div style="margin-top:1rem">
+    <a class="btn" href="shop.html">Start Pre-Order</a>
+    <a class="btn outline" href="faq.html">Read FAQ</a>
+  </div>
+</section>
+```
+
+Also update any short “How it works” summary on the Home page to say:
+“Pay in full via Wish/bank transfer — or place a down payment now and pay the balance on collection.”
+
+---
+
+## 3) Checkout / Pre-Order List buttons (ensure both options are visible)
+
+In your checkout/pre-order confirmation page or modal (where the user proceeds after adding to cart), ensure there are **two clear payment CTAs**. Replace the existing block with:
+
+```html
+<div class="checkout-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+  <!-- Option A: Pay in full -->
+  <a class="btn" href="YOUR_WISH_OR_TRANSFER_LINK" target="_blank" rel="noopener">
+    Pay In Full (Wish / Bank Transfer)
+  </a>
+
+  <!-- Option B: Down payment now -->
+  <a class="btn outline" href="YOUR_DOWN_PAYMENT_LINK_OR_FORM" target="_blank" rel="noopener">
+    Down Payment Now (Balance on Collection)
+  </a>
+
+  <!-- Contact as backup -->
+  <a class="btn outline" href="https://wa.me/YOURNUMBER?text=Hi%20I%20want%20to%20confirm%20my%20pre-order" target="_blank" rel="noopener">
+    WhatsApp Support
+  </a>
+</div>
+```
+
+(Leave placeholders for links; don’t remove the existing WhatsApp/Google Form links if you already have them — just align the text with the new two-option flow.)
+
+---
+
+## 4) Shop filters — keep previous category/sub-category logic
+
+* Keep Category + Sub-category selects (Anime, Superhero, Games, Disney, Pixar, Horror, Movies & Series; with all the sublists we added before).
+* No change needed to the JSON if it already exists; just make sure the **Bundles** nav item doesn’t break anything.
+
+---
+
+## 5) Create/Update **bundles.html**
+
+If `bundles.html` doesn’t exist, create it by duplicating your old `collections.html`.
+Change the page title and hero to **Bundles** and include some curated blocks:
+
+```html
+<main class="container section">
+  <h1>Bundles</h1>
+
+  <section class="section">
+    <h2>Premium / Grails</h2>
+    <div class="grid">
+      <!-- bundle card example -->
+      <div class="card">
+        <div class="img"><img src="images/bundle-grails.jpg" alt="Premium Grails"></div>
+        <div class="body">
+          <h3>Premium Grails Set</h3>
+          <div class="meta">Limited • Rare • Glow/Exclusive</div>
+          <p>Curated rare pieces with protective packaging.</p>
+          <div class="foot">
+            <div class="price">Custom quote</div>
+            <a class="btn outline" href="how-it-works.html">Pre-Order Info</a>
+          </div>
+        </div>
+      </div>
+      <!-- duplicate with your real bundles -->
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Glow & Horror Specials</h2>
+    <div class="grid" id="bundle-horror"></div>
+  </section>
+
+  <section class="section">
+    <h2>Starter Bundles</h2>
+    <div class="grid" id="bundle-starter"></div>
+  </section>
+</main>
+```
+
+(If you have JS to auto-pull low-stock or tags, reuse it to fill `bundle-horror` / `bundle-starter` from products.json.)
+
+---
+
+## 6) Small UX polish
+
+* Ensure the **Home** four sections remain: Best Sellers, Rarest / Hard to Find, Almost Out of Stock, New Arrivals.
+* In the footer, keep:
+  `© PopVerse Lb • Pre-order policy: down payment → import (≈ 20 days) → pay balance on collection.`
+  and icons/links (Email, WhatsApp, Instagram).
+
+---
+
+## 7) Don’t remove anything else
+
+* Keep existing responsiveness and JS cart logic.
+* Keep existing data schema in `products.json`.
+
+**End of instructions. Apply all edits and update links/content accordingly.**

@@ -1,0 +1,218 @@
+0) Brand
+
+Replace every instance of the old name with: PopVerse Lb
+
+Tagline (global): “Your trusted source for authentic Funko Pops in Lebanon.”
+
+1) Theme (replace CSS variables)
+
+In the main stylesheet (e.g., styles.css), replace the current color variables with these:
+
+:root{
+  --bg:#0B1220;        /* deep navy (not pure black) */
+  --card:#0F172A;      /* slate/indigo card */
+  --text:#E6E8EC;      /* soft white */
+  --muted:#A6ADBB;     /* muted text */
+  --accent:#22D3EE;    /* cyan */
+  --accent2:#9B5CFF;   /* violet */
+  --border:#1F2A44;
+  --shadow:0 10px 24px rgba(0,0,0,.35);
+}
+
+
+Update buttons/cards:
+
+.btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a0a0a;font-weight:700;border:none;border-radius:12px;
+  padding:12px 18px;transition:.18s transform,.18s box-shadow
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 16px rgba(34,211,238,.35)}
+.btn.outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+body{background:var(--bg);color:var(--text)}
+
+2) Homepage copy (replace hero + sections text only)
+
+Hero title: Collect What You Love.
+
+Sub: Authentic Funko Pops — secured pre-orders • delivery ≈ 20 days • boxed & collector-safe.
+
+Buttons: Browse Best Sellers and How It Works
+
+Keep/ensure four sections exist and are visible on Home (grids or sliders):
+
+Best Sellers
+
+Rarest / Hard to Find
+
+Almost Out of Stock
+
+New Arrivals
+
+3) Shop filters — add Sub-category linked to Category
+
+In shop.html, next to your Category <select id="cat">, add:
+
+<select id="subcat" aria-label="Sub-category">
+  <option value="">All Sub-categories</option>
+</select>
+
+
+Create data/categories.json with this content:
+
+{
+  "Anime": ["Naruto","Demon Slayer","Attack on Titan","One Piece","Dragon Ball Z","My Hero Academia"],
+  "Fantasy": ["Harry Potter","Lord of the Rings","The Hobbit","Game of Thrones","The Witcher"],
+  "Superhero": ["MCU","DC","Other Comics"],
+  "Games": ["Assassin's Creed","The Last of Us","Resident Evil","Fortnite","Pokémon","God of War","Mortal Kombat","Halo","Elden Ring"],
+  "Disney": ["Mickey Mouse","Princesses","Villains","Lion King","Aladdin","Beauty and the Beast","Frozen","Pirates of the Caribbean","Lilo & Stitch","DuckTales"],
+  "Pixar": ["Toy Story","Monsters Inc","Finding Nemo","Up","WALL-E","The Incredibles","Inside Out","Coco","Ratatouille"],
+  "Horror": ["Michael Myers","Freddy Krueger","Jason","Pennywise","Chucky","Glow-in-the-Dark Specials"],
+  "Movies & Series": ["MCU","DC","Star Wars","Lord of the Rings","Game of Thrones","Predator","Matrix","Back to the Future","Ghostbusters","Dune","Jurassic Park","Jurassic World","Avatar","The Walking Dead","The Godfather","Pulp Fiction","Edward Scissorhands","Shrek","Kung Fu Panda","Ice Age","Minions","How to Train Your Dragon","Scooby-Doo","Tom & Jerry","TMNT","Transformers","Garfield","SpongeBob","Teen Titans Go","Friends","The Office","Seinfeld","Brooklyn Nine-Nine","How I Met Your Mother","Big Bang Theory","Adventure Time","Gravity Falls","Phineas and Ferb","Simpsons","Family Guy","South Park","Doctor Who","Power Rangers","Rick and Morty","Bojack Horseman","Other"]
+}
+
+
+In your shop JS (e.g., shop.js), integrate dynamic subcategory loading and filtering:
+
+let PRODUCTS = [];
+let CATS = {};
+const grid = document.getElementById('shop-grid');
+const catSel = document.getElementById('cat');
+const subSel = document.getElementById('subcat');
+const q = document.getElementById('q');
+const sort = document.getElementById('sort');
+
+Promise.all([
+  fetch('data/products.json').then(r=>r.json()),
+  fetch('data/categories.json').then(r=>r.json())
+]).then(([data, cats])=>{
+  PRODUCTS = data;
+  CATS = cats;
+  populateSubcats();      // initial
+  render();
+});
+
+catSel.addEventListener('change', ()=>{ populateSubcats(); render(); });
+subSel.addEventListener('change', render);
+q?.addEventListener('input', render);
+sort?.addEventListener('change', render);
+
+function populateSubcats(){
+  const cat = catSel.value || '';
+  subSel.innerHTML = '<option value="">All Sub-categories</option>';
+  (CATS[cat] || []).forEach(s=>{
+    const o = document.createElement('option');
+    o.value = s; o.textContent = s; subSel.appendChild(o);
+  });
+}
+
+function render(){
+  const query = (q?.value || '').toLowerCase();
+  const cat = catSel.value;
+  const sub = subSel.value;
+  const srt = sort.value;
+
+  let list = PRODUCTS.filter(p =>
+    (!cat || p.category === cat) &&
+    (!sub || p.subCategory === sub) &&
+    (p.name.toLowerCase().includes(query) ||
+     (p.subCategory||'').toLowerCase().includes(query))
+  );
+
+  if(srt==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(srt==='price-desc') list.sort((a,b)=>b.price-a.price);
+  if(srt==='rarity') list.sort((a,b)=>rank(b.rarity)-rank(a.rarity));
+
+  grid.innerHTML='';
+  list.forEach(p=>grid.appendChild(card(p)));
+}
+
+function rank(r){ return ({grail:3,rare:2,regular:1}[r]||0); }
+
+4) Collections page — premium bundles
+
+Create/modify collections.html to show curated bundles (each as a card with list of items + total).
+Sections to include:
+
+Premium / Grails (limited, numbered, glow/exclusives)
+
+Glow & Horror Specials (Pennywise/Chucky/Myers + glow)
+
+Starter Bundles (e.g., Hogwarts Trio, Straw Hat Trio, Avengers Core)
+
+Franchise Sets (Fellowship Mini, Akatsuki Mini, MCU Core, etc.)
+
+Almost Out (auto-pull where stock <= 3)
+
+Each bundle card: title, included items (names), bundle price, Pre-Order button.
+
+5) How It Works / FAQ (replace text)
+
+How It Works (steps):
+
+Add items to Pre-Order List
+
+Confirm order + down payment
+
+We import your items (≈ 20 days)
+
+Pay remaining balance on collection
+
+FAQ entries:
+
+Delivery time: ≈ 20 days
+
+Authenticity: Factory sealed, original boxes
+
+Returns: Only damaged-in-transit, report within 24h of pickup
+
+Payments: Down payment via Wish/transfer; remainder on collection
+
+Contact: WhatsApp + Email buttons in footer
+
+6) Footer (unify)
+
+Footer should show:
+
+© PopVerse Lb
+
+Short policy line: Pre-order policy: down payment → import (≈ 20 days) → pay balance on collection.
+
+Icons/links: Email, WhatsApp, Instagram
+
+7) Home grids logic (ensure these filters)
+
+In the home JS (e.g., main.js), ensure the three grids use these filters:
+
+Best Sellers: items where tags includes "BEST SELLER"
+
+Rarest / Hard to Find: items where tags includes "RARE" or rarity === "rare"/"grail"
+
+Almost Out of Stock: items where stock <= 3
+
+New Arrivals: items where tags includes "NEW" or sort by latest
+
+8) Data contract (products.json)
+
+Confirm each product uses this shape:
+
+{
+  "id":"hp-51",
+  "name":"Harry Potter #51",
+  "price":20.99,
+  "category":"Fantasy",
+  "subCategory":"Harry Potter",
+  "tags":["BEST SELLER"],
+  "rarity":"regular",
+  "image":"images/hp-51.jpg",
+  "stock":12
+}
+
+9) Keep existing functionality
+
+Do not remove current cart/pre-order list; only restyle to match new variables.
+
+Keep all pages responsive and lightweight (no frameworks).
+
+Preserve current links to WhatsApp / Wish / Google Form on checkout.
